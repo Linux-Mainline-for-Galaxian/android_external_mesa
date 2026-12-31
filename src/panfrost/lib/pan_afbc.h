@@ -412,6 +412,10 @@ pan_afbc_header_align(unsigned arch, uint64_t modifier)
 static inline uint32_t
 pan_afbc_body_align(unsigned arch, uint64_t modifier)
 {
+   if (pan_afbc_superblock_width(modifier) == 32 &&
+       !(modifier & AFBC_FORMAT_MOD_TILED))
+      return 1024;
+
    /* Body and header alignments are actually the same. */
    return pan_afbc_header_align(arch, modifier);
 }
